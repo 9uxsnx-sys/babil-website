@@ -1,9 +1,15 @@
+'use client';
+
 import React from 'react';
+import Link from 'next/link';
 import { ArrowLeft, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useLocaleHref } from './providers/app-providers';
+import { SITE } from '@/lib/site';
 
-export default function ContactPage({ onBack }: { onBack: () => void }) {
+export default function ContactPage() {
   const { t } = useTranslation();
+  const href = useLocaleHref();
 
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white pt-24 pb-12 transition-colors duration-300 font-sans">
@@ -11,13 +17,13 @@ export default function ContactPage({ onBack }: { onBack: () => void }) {
         
         {/* Header Block */}
         <div className="mb-16 md:mb-24">
-            <button 
-              onClick={onBack}
+            <Link
+              href={href('/')}
               className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-neutral-500 hover:text-black dark:hover:text-white transition-colors mb-8"
             >
               <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
               {t('contact.back')}
-            </button>
+            </Link>
             <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 leading-none md:leading-[0.9]">
               {t('contact.title')}
             </h1>
@@ -37,8 +43,8 @@ export default function ContactPage({ onBack }: { onBack: () => void }) {
                              <Mail className="size-5" />
                              <span className="text-xs font-bold uppercase tracking-widest">{t('contact.email')}</span>
                         </div>
-                        <a href="mailto:babil.agency@gmail.com" className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors underline decoration-neutral-200 dark:decoration-neutral-800 decoration-2 underline-offset-4">
-                            babil.agency@gmail.com
+                        <a href={`mailto:${SITE.email}`} className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors underline decoration-neutral-200 dark:decoration-neutral-800 decoration-2 underline-offset-4">
+                            {SITE.email}
                         </a>
                     </div>
 
@@ -47,8 +53,8 @@ export default function ContactPage({ onBack }: { onBack: () => void }) {
                              <Phone className="size-5" />
                              <span className="text-xs font-bold uppercase tracking-widest">{t('contact.call')}</span>
                         </div>
-                        <a href="tel:0774276750" className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors">
-                            0774 27 67 50
+                        <a href={`tel:${SITE.phone}`} className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors">
+                            {SITE.phoneDisplay}
                         </a>
                     </div>
 
@@ -78,11 +84,12 @@ export default function ContactPage({ onBack }: { onBack: () => void }) {
             {/* Right: Calendly Container */}
             <div className="lg:col-span-7">
                 <div className="bg-neutral-100 dark:bg-neutral-900 rounded-[2.5rem] p-2 md:p-4 h-[650px] md:h-[750px] relative overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-sm">
-                     <iframe 
-                        src="https://calendly.com/george-y-luther/30min?hide_event_type_details=1&hide_gdpr_banner=1" 
-                        width="100%" 
-                        height="100%" 
+                     <iframe
+                        src={`${SITE.calendly}?hide_event_type_details=1&hide_gdpr_banner=1`}
+                        width="100%"
+                        height="100%"
                         title="Book a Consultation"
+                        loading="lazy"
                         className="w-full h-full rounded-[2rem] bg-white border-0"
                      ></iframe>
                 </div>

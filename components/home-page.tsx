@@ -1,4 +1,8 @@
+'use client';
+
 import React from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import TitleComponent from './ui/dynamic-text-slider';
 import { InteractiveHoverButton } from './ui/interactive-hover-button';
 import { VelocityScroll } from './ui/scroll-based-velocity';
@@ -6,19 +10,19 @@ import { ArrowUpRight, Star, CheckCircle2, ArrowRight, ShieldCheck, Zap, Lock } 
 import { DotPattern, GridPattern } from './ui/background-patterns';
 import FAQs from './ui/faqs';
 import { useTranslation } from 'react-i18next';
+import { useLocaleHref } from './providers/app-providers';
 
-interface HomePageProps {
-  onNavigate: (page: 'home' | 'services' | 'contact' | 'web-design' | 'business-systems') => void;
-}
-
-export default function HomePage({ onNavigate }: HomePageProps) {
+export default function HomePage() {
   const { t } = useTranslation();
+  const href = useLocaleHref();
+  const router = useRouter();
+  const go = (path: string) => router.push(href(path));
 
   return (
     <div className="flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 font-sans overflow-x-hidden">
       
       {/* 1. HERO SECTION */}
-      <TitleComponent onNavigate={onNavigate} />
+      <TitleComponent />
 
       {/* 2. SERVICES MARQUEE */}
       <div className="w-full border-y border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/20 backdrop-blur-sm py-4 overflow-hidden relative z-10">
@@ -46,12 +50,12 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                     <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-2">{t('home.capabilities.title')}</h2>
                     <p className="text-neutral-500 dark:text-neutral-400 max-w-md">{t('home.capabilities.desc')}</p>
                 </div>
-                <button 
-                    onClick={() => onNavigate('services')}
+                <Link
+                    href={href('/services')}
                     className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors"
                 >
                     {t('home.capabilities.view_all')} <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -60,14 +64,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                     category={t('services_list.categories.digital')}
                     price="Website Solutions"
                     image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60"
-                    onClick={() => onNavigate('web-design')}
+                    href={href('/services/web-design')}
                 />
                 <ProjectCard 
                     title={t('services_list.business_systems')} 
                     category={t('services_list.categories.solutions')}
                     price="Business Systems"
                     image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60"
-                    onClick={() => onNavigate('business-systems')}
+                    href={href('/services/business-systems')}
                 />
             </div>
         </div>
@@ -93,7 +97,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                         <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-8 leading-relaxed">
                             {t('home.blueprint.desc')}
                         </p>
-                        <InteractiveHoverButton text={t('home.blueprint.start_build')} onClick={() => onNavigate('contact')} />
+                        <InteractiveHoverButton text={t('home.blueprint.start_build')} onClick={() => go('/contact')} />
                     </div>
                 </div>
 
@@ -261,49 +265,17 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
       {/* 8. FAQs Section */}
       <FAQs />
-
-      {/* 9. FOOTER */}
-      <footer className="py-24 px-4 md:px-8 text-center bg-neutral-50 dark:bg-[#050505] border-t border-neutral-200 dark:border-neutral-800 relative overflow-hidden">
-        <GridPattern 
-            width={100} 
-            height={100} 
-            x={-1} 
-            y={-1} 
-            className="opacity-10 absolute inset-0"
-        />
-        <div className="max-w-4xl mx-auto flex flex-col items-center relative z-10">
-            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 leading-none md:leading-[0.9]">
-                {t('footer.ready')} <br />
-                <span className="text-neutral-400 dark:text-neutral-600">{t('footer.scale')}</span>
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl">
-                {t('footer.desc')}
-            </p>
-            <InteractiveHoverButton text={t('footer.get_in_touch')} onClick={() => onNavigate('contact')} />
-            
-            <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm font-bold uppercase tracking-widest text-neutral-400">
-                <a href="#" className="hover:text-black dark:hover:text-white transition-colors">Instagram</a>
-                <a href="#" className="hover:text-black dark:hover:text-white transition-colors">LinkedIn</a>
-                <a href="#" className="hover:text-black dark:hover:text-white transition-colors">Email</a>
-                <a href="#" className="hover:text-black dark:hover:text-white transition-colors">Twitter</a>
-            </div>
-            
-            <div className="mt-12 text-xs text-neutral-400">
-                © {new Date().getFullYear()} BABLE. {t('footer.rights')}
-            </div>
-        </div>
-      </footer>
     </div>
   );
 }
 
 /* --- SUB COMPONENTS --- */
 
-function ProjectCard({ title, category, price, image, onClick }: { title: string, category: string, price: string, image: string, onClick?: () => void }) {
+function ProjectCard({ title, category, price, image, href }: { title: string, category: string, price: string, image: string, href: string }) {
     return (
-        <div onClick={onClick} className="group cursor-pointer">
+        <Link href={href} className="group block cursor-pointer">
             <div className="aspect-[4/3] bg-neutral-100 dark:bg-neutral-900 rounded-2xl overflow-hidden mb-6 relative">
-                 <img src={image} alt={title} className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" />
+                 <img src={image} alt={title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" />
                  <div className="absolute top-4 right-4 bg-white/90 dark:bg-black/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                     {price}
                  </div>
@@ -317,7 +289,7 @@ function ProjectCard({ title, category, price, image, onClick }: { title: string
                     <ArrowUpRight className="size-5" />
                 </div>
             </div>
-        </div>
+        </Link>
     )
 }
 

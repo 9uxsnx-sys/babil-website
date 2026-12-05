@@ -5,6 +5,7 @@ export const resources = {
       menu: {
         home: "Home",
         services: "Services",
+        about: "About",
         contact: "Contact Us"
       },
       hero: {
@@ -159,7 +160,17 @@ export const resources = {
         scale: "Scale Up?",
         desc: "Whether you need a simple landing page or a complex enterprise system, we are ready to build it.",
         get_in_touch: "Get in Touch",
-        rights: "All rights reserved."
+        rights: "All rights reserved.",
+        columns: {
+          services: "Services",
+          company: "Company",
+          legal: "Legal"
+        },
+        about: "About Us",
+        contact: "Contact",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        tagline: "Websites, business systems, mobile apps and secure infrastructure — engineered to last."
       },
       common: {
         back_services: "Back to Services",
@@ -248,6 +259,7 @@ export const resources = {
       menu: {
         home: "Accueil",
         services: "Services",
+        about: "À propos",
         contact: "Contact"
       },
       hero: {
@@ -402,7 +414,17 @@ export const resources = {
         scale: "Passer à l'Échelle ?",
         desc: "Que vous ayez besoin d'une simple landing page ou d'un système d'entreprise complexe, nous sommes prêts à le construire.",
         get_in_touch: "Contactez-nous",
-        rights: "Tous droits réservés."
+        rights: "Tous droits réservés.",
+        columns: {
+          services: "Services",
+          company: "Entreprise",
+          legal: "Mentions légales"
+        },
+        about: "À propos",
+        contact: "Contact",
+        privacy: "Politique de confidentialité",
+        terms: "Conditions de service",
+        tagline: "Sites web, systèmes de gestion, applications mobiles et infrastructures sécurisées — conçus pour durer."
       },
       common: {
         back_services: "Retour aux Services",

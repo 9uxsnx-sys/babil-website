@@ -1,91 +1,86 @@
-# Babil Agency Website
+# Babil — Agency Website
 
-<div align="center">
-  <img src="public/logo.svg" alt="Babil Logo" width="200" />
-</div>
+Marketing website for Babil, built with the Next.js App Router and deployed on Vercel.
 
-## About Babil Agency
+## Stack
 
-Babil Agency is a modern digital solutions company specializing in:
-
-- **AI Services** - Custom AI solutions and automation
-- **Web Design & Development** - Modern, responsive websites
-- **Mobile Apps** - iOS and Android application development
-- **Business Systems** - Enterprise software and workflow automation
-- **Smart Security** - Security systems and surveillance solutions
-- **B2B Services** - Business-to-business technology solutions
-
-## Tech Stack
-
-- **Framework:** React 18 + TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS
+- **Framework:** Next.js 14 (App Router, static generation)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 3 (compiled at build time — no CDN)
 - **Animation:** Framer Motion
 - **Icons:** Lucide React
-- **Internationalization:** i18next + react-i18next
-- **UI Components:** Radix UI
+- **i18n:** i18next + react-i18next (English and French)
+- **Fonts:** Inter via `next/font` (self-hosted)
 
-## Features
+## Routes
 
-- 🌐 Multi-language support (English/Arabic)
-- 🎨 Dark/Light mode support
-- ✨ Smooth animations and transitions
-- 📱 Fully responsive design
-- 🎯 Service pricing pages
-- 📬 Contact form integration
+| English | French |
+| --- | --- |
+| `/` | `/fr` |
+| `/services` | `/fr/services` |
+| `/services/web-design` | `/fr/services/web-design` |
+| `/services/business-systems` | `/fr/services/business-systems` |
+| `/services/mobile-apps` | `/fr/services/mobile-apps` |
+| `/services/ai-automation` | `/fr/services/ai-automation` |
+| `/services/smart-security` | `/fr/services/smart-security` |
+| `/services/b2b` | `/fr/services/b2b` |
+| `/about` | `/fr/about` |
+| `/contact` | `/fr/contact` |
+| `/privacy` | `/fr/privacy` |
+| `/terms` | `/fr/terms` |
 
-## Getting Started
+## Project structure
 
-### Prerequisites
+```
+app/
+  (en)/                 English routes (root layout, lang="en")
+  (fr)/fr/              French routes (root layout, lang="fr")
+  robots.ts             Generated /robots.txt
+  sitemap.ts            Generated /sitemap.xml
+components/
+  layout/               Header, footer, page shell
+  pages/                Route-level page compositions
+  ui/                   Reusable UI primitives
+  providers/            i18n + locale provider
+  seo/                  JSON-LD helper
+lib/
+  translations.ts       All UI copy (en/fr)
+  content.ts            Long-form page copy (about, legal, services index)
+  seo.ts                Per-page titles, descriptions, canonical, hreflang, OG
+  services.ts           Service slugs and short descriptions
+  site.ts               Company details (email, phone, address, socials)
+  schema.ts             Structured data (Organization, Service, FAQ, breadcrumb)
+```
 
-- Node.js (v18+)
-- npm or yarn
+## Local development
 
-### Installation
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/9uxsnx-sys/babil-website.git
-   cd babil-website
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-### Build for Production
+## Production build
 
 ```bash
 npm run build
+npm start
 ```
 
-## Project Structure
+## Editing content
 
-```
-babil-website/
-├── components/          # React components
-│   ├── ui/             # UI components (buttons, icons, etc.)
-│   └── *.tsx           # Page components
-├── public/             # Static assets
-│   ├── logo.svg        # Company logo
-│   └── favicon.png     # Browser icon
-├── App.tsx             # Main application
-├── index.html          # HTML entry point
-└── package.json        # Dependencies
-```
+- Navigation labels, pricing, FAQs and marketing copy live in `lib/translations.ts`.
+- Page titles and meta descriptions live in `lib/seo.ts`.
+- Service names and short descriptions live in `lib/services.ts`.
+- Contact details, address and social links live in `lib/site.ts`.
 
-## License
+## SEO and security
 
-© 2026 Babil Agency. All rights reserved.
+- Every page has a unique title, description, canonical URL and `en` / `fr` hreflang alternates.
+- `robots.txt` and `sitemap.xml` are generated automatically from `app/robots.ts` and `app/sitemap.ts`.
+- JSON-LD structured data is emitted for the organisation, website, services, FAQs and breadcrumbs.
+- Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) are defined in `next.config.mjs`.
+- The apex domain `babil-inc.com` permanently redirects to `https://www.babil-inc.com`.
 
-## Contact
+## Deployment
 
-Visit our website: [https://babil.agency](https://babil.agency)
+The repository deploys automatically to Vercel on every push to `main`. The framework preset must be **Next.js** (declared in `vercel.json`).

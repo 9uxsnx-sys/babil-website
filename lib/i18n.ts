@@ -1,21 +1,25 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
-import { resources } from "./translations";
+import { createInstance } from 'i18next';
+import { resources } from './translations';
+import type { Locale } from './locale';
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
+export type { Locale } from './locale';
+export { locales, defaultLocale, localizedHref, stripLocale, isLocale } from './locale';
+
+/**
+ * One i18n instance per render so the server can render both locales at the
+ * same time without the two requests sharing mutable state.
+ */
+export function createI18n(locale: Locale) {
+  const instance = createInstance();
+
+  instance.init({
     resources,
-    fallbackLng: "en",
-    interpolation: {
-      escapeValue: false, // React already safes from xss
-    },
-    detection: {
-        order: ['localStorage', 'navigator'],
-        caches: ['localStorage'],
-    }
+    lng: locale,
+    fallbackLng: 'en',
+    supportedLngs: ['en', 'fr'],
+    interpolation: { escapeValue: false },
+    react: { useSuspense: false },
   });
 
-export default i18n;
+  return instance;
+}

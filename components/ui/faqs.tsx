@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './
 import { GridPattern } from './background-patterns'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { SITE } from '@/lib/site'
 
 export default function FAQs() {
     const { t } = useTranslation();
@@ -43,7 +44,7 @@ export default function FAQs() {
                             <div className="hidden lg:block">
                                 <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">{t('faqs.still_questions')}</p>
                                 <a
-                                    href="mailto:hello@bable.com"
+                                    href={`mailto:${SITE.email}`}
                                     className="group inline-flex items-center gap-2 text-black dark:text-white font-bold text-lg border-b-2 border-transparent hover:border-black dark:hover:border-white transition-all pb-1">
                                     {t('faqs.support')}
                                     <ArrowUpRight className="size-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -84,7 +85,7 @@ export default function FAQs() {
                         <div className="lg:hidden mt-12 border-t border-neutral-200 dark:border-neutral-800 pt-8">
                             <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">{t('faqs.still_questions')}</p>
                             <a
-                                href="mailto:hello@bable.com"
+                                href={`mailto:${SITE.email}`}
                                 className="group inline-flex items-center gap-2 text-black dark:text-white font-bold text-lg border-b-2 border-transparent hover:border-black dark:hover:border-white transition-all pb-1">
                                 {t('faqs.support')}
                                 <ArrowUpRight className="size-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

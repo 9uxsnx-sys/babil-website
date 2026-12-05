@@ -1,17 +1,20 @@
+"use client";
+
 import React from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
+import { useLocaleHref } from "../providers/app-providers";
 import { InteractiveHoverButton } from "./interactive-hover-button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { GridPattern, DotPattern } from "./background-patterns";
 import { useTranslation } from "react-i18next";
 import { cn } from "../../lib/utils";
 
-interface TitleComponentProps {
-  onNavigate?: (page: 'home' | 'services' | 'contact') => void;
-}
-
-export default function TitleComponent({ onNavigate }: TitleComponentProps) {
+export default function TitleComponent() {
   const { t, i18n } = useTranslation();
+  const href = useLocaleHref();
+  const router = useRouter();
+  const go = (path: string) => router.push(href(path));
   const isFr = i18n.language.startsWith('fr');
 
   return (
@@ -81,14 +84,14 @@ export default function TitleComponent({ onNavigate }: TitleComponentProps) {
                             <InteractiveHoverButton 
                                 text={t('hero.start_project')}
                                 inverse
-                                onClick={() => onNavigate?.('contact')}
+                                onClick={() => go('/contact')}
                                 className={cn(
                                     // French adjustments: tighter padding and smaller text on mobile to fit side-by-side
                                     isFr && "px-4 md:px-8 text-xs sm:text-sm min-w-0"
                                 )}
                             />
                             <button 
-                                onClick={() => onNavigate?.('services')}
+                                onClick={() => go('/services')}
                                 className={cn(
                                     "px-8 py-3 rounded-full border border-neutral-200 dark:border-neutral-800 text-sm font-bold uppercase tracking-widest hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors",
                                     // French adjustments: consistent with the primary button
