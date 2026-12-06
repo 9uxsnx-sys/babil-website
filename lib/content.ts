@@ -2,41 +2,228 @@ import type { Locale } from './locale';
 
 export const servicesPageCopy: Record<
   Locale,
-  { eyebrow: string; title: string; intro: string }
+  {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    servicesLabel: string;
+    servicesHeading: string;
+    servicesIntro: string;
+    disciplinesLabel: string;
+    disciplines: { key: string; label: string; question: string; description: string }[];
+    processLabel: string;
+    processHeading: string;
+    processIntro: string;
+    process: { title: string; desc: string }[];
+    termsLabel: string;
+    terms: { title: string; desc: string }[];
+    faqLabel: string;
+    faqHeading: string;
+    faqIntro: string;
+    faqs: { q: string; a: string }[];
+    ctaHeading: string;
+    ctaLabel: string;
+  }
 > = {
   en: {
-    eyebrow: 'What we do',
-    title: 'Services',
+    eyebrow: 'Services',
+    title: 'Six services across three disciplines, built and handed over by one team.',
     intro:
-      'Six disciplines, one engineering team. Whether you need a website that ranks, a system that runs your operations, or the infrastructure underneath both — we build it end to end.',
+      'Most agencies hand you a list. We build the website, the system behind it and the automation on top, with the same engineers from the first call to the handover.',
+    servicesLabel: 'Services',
+    servicesHeading: 'What we build',
+    servicesIntro:
+      'Six services, three disciplines. Every card opens a page with the scope, the process and the engagement models.',
+    disciplinesLabel: 'The three disciplines',
+    disciplines: [
+      {
+        key: 'build',
+        label: 'Build',
+        question: 'I need something that does not exist yet.',
+        description: 'Websites, web apps and mobile apps, designed and engineered from a blank page.',
+      },
+      {
+        key: 'systems',
+        label: 'Systems',
+        question: 'My business runs on spreadsheets.',
+        description: 'Business systems, ERP and integrations that put one database under the work.',
+      },
+      {
+        key: 'intelligence',
+        label: 'Intelligence',
+        question: 'My team wastes hours on repetitive work.',
+        description: 'AI automation and analytics that remove the copying without removing the judgement.',
+      },
+    ],
+    processLabel: 'How it runs',
+    processHeading: 'The same four steps, whatever the service.',
+    processIntro:
+      'Scope first, price second, build third, hand over fourth. No hourly billing, and nothing starts without your sign-off.',
+    process: [
+      {
+        title: 'Call & scope',
+        desc: 'Thirty minutes on how you work and where the time is lost. You leave with an honest answer on whether we are the right fit.',
+      },
+      {
+        title: 'Written scope',
+        desc: 'A document with modules, stages, timeline and a fixed price per stage. You approve it before anything is built.',
+      },
+      {
+        title: 'Build in stages',
+        desc: 'Each stage is demonstrated and accepted before the next one starts. You see progress, not status reports.',
+      },
+      {
+        title: 'Handover',
+        desc: 'Code, accounts and documentation in your name, training for your team, and a support window after go-live.',
+      },
+    ],
+    termsLabel: 'What stays the same',
+    terms: [
+      {
+        title: 'Fixed price per stage',
+        desc: 'Quoted in the scope document. Changes are quoted before they are built, never billed by the hour.',
+      },
+      {
+        title: 'You own everything',
+        desc: 'Code, configuration and data are handed over at the end. No licence is held by us.',
+      },
+      {
+        title: '30 days after go-live',
+        desc: 'Support is included while your team settles into the new system.',
+      },
+    ],
+    faqLabel: 'Questions',
+    faqHeading: 'Before you get in touch',
+    faqIntro:
+      'The questions that decide whether a project works. If yours is not here, ask it directly.',
+    faqs: [
+      {
+        q: 'How is a project priced?',
+        a: 'There is no public price list: two projects with the same modules can differ by data quality and team size. After the call we write a scope document and quote a fixed price per stage. No hourly billing.',
+      },
+      {
+        q: 'How long does a project take?',
+        a: 'A landing page is days, a marketing site four to eight weeks, a business system two to four months, an app six to twelve weeks. The plan in the scope document is dated, so you can hold us to it.',
+      },
+      {
+        q: 'Do we own the code and the data?',
+        a: 'Yes. Repositories, accounts, documentation and data are transferred to you at handover. We hold no licence over your work.',
+      },
+      {
+        q: 'Can you work with our existing team or agency?',
+        a: 'Yes. We work alongside in-house teams, take over a half-finished build after an audit, or handle one layer, integrations for example, while your team owns the rest.',
+      },
+      {
+        q: 'What if we are not sure which service we need?',
+        a: 'That is what the first call is for. Most projects start as one service and turn out to need two: a website that needs a CRM behind it, or an ERP whose data has to be reported on.',
+      },
+      {
+        q: 'What happens after launch?',
+        a: 'A 30-day support window is included. After that you can move to a maintenance contract or take the handover package and run it in-house.',
+      },
+    ],
+    ctaHeading: 'Ready to replace the workaround?',
+    ctaLabel: 'Book a 30-minute call',
   },
   fr: {
-    eyebrow: 'Notre expertise',
-    title: 'Services',
+    eyebrow: 'Services',
+    title: 'Six services, trois disciplines, une seule équipe.',
     intro:
-      'Six disciplines, une seule équipe d’ingénieurs. Un site qui se référence, un système qui pilote vos opérations ou l’infrastructure qui relie les deux — nous construisons l’ensemble.',
-  },
-};
-
-export const aboutCopy: Record<
-  Locale,
-  { eyebrow: string; title: string; intro: string; secondary: string }
-> = {
-  en: {
-    eyebrow: 'About Babil',
-    title: 'We build the digital infrastructure behind growing companies.',
-    intro:
-      'Babil is a digital engineering studio. We design and build websites, business systems, mobile apps and secure infrastructure for companies that have outgrown off-the-shelf tools.',
-    secondary:
-      'We work with a small number of clients at a time. Every project starts with an audit of how your business actually operates, then moves through architecture, design, development and deployment — with the source code handed over to you at the end.',
-  },
-  fr: {
-    eyebrow: 'À propos de Babil',
-    title: 'Nous construisons l’infrastructure digitale des entreprises en croissance.',
-    intro:
-      'Babil est un studio d’ingénierie digitale. Nous concevons des sites web, des systèmes de gestion, des applications mobiles et des infrastructures sécurisées pour les entreprises qui ont dépassé les outils standards.',
-    secondary:
-      'Nous accompagnons un nombre limité de clients à la fois. Chaque projet commence par un audit de votre fonctionnement réel, puis avance par étapes — architecture, design, développement et déploiement — avec une remise complète du code source à la fin.',
+      'La plupart des agences vous remettent une liste. Nous construisons le site, le système derrière et l’automatisation au-dessus, avec les mêmes ingénieurs du premier appel à la remise.',
+    servicesLabel: 'Services',
+    servicesHeading: 'Ce que nous construisons',
+    servicesIntro:
+      'Six services, trois disciplines. Chaque carte ouvre une page avec le périmètre, le déroulement et les formules d’engagement.',
+    disciplinesLabel: 'Les trois disciplines',
+    disciplines: [
+      {
+        key: 'build',
+        label: 'Création',
+        question: 'J’ai besoin de quelque chose qui n’existe pas encore.',
+        description: 'Sites web, applications web et mobiles, conçus et développés à partir d’une page blanche.',
+      },
+      {
+        key: 'systems',
+        label: 'Systèmes',
+        question: 'Mon entreprise tourne sur des tableurs.',
+        description: 'Systèmes de gestion, ERP et intégrations pour mettre une seule base sous le travail.',
+      },
+      {
+        key: 'intelligence',
+        label: 'Intelligence',
+        question: 'Mon équipe perd des heures sur des tâches répétitives.',
+        description: 'IA et analyse qui suppriment la recopie sans supprimer le jugement.',
+      },
+    ],
+    processLabel: 'Déroulement',
+    processHeading: 'Les mêmes quatre étapes, quel que soit le service.',
+    processIntro:
+      'Cadrer, chiffrer, construire, remettre. Aucune facturation horaire, et rien ne commence sans votre accord.',
+    process: [
+      {
+        title: 'Appel & cadrage',
+        desc: 'Trente minutes sur votre façon de travailler et où le temps se perd. Vous repartez avec une réponse honnête sur notre adéquation.',
+      },
+      {
+        title: 'Périmètre écrit',
+        desc: 'Un document avec modules, étapes, calendrier et prix fixe par étape. Vous validez avant que quoi que ce soit soit construit.',
+      },
+      {
+        title: 'Construction par étapes',
+        desc: 'Chaque étape est démontrée et validée avant la suivante. Vous voyez l’avancement, pas des rapports de statut.',
+      },
+      {
+        title: 'Remise',
+        desc: 'Code, comptes et documentation à votre nom, formation de votre équipe et fenêtre de support après la mise en service.',
+      },
+    ],
+    termsLabel: 'Ce qui ne change pas',
+    terms: [
+      {
+        title: 'Prix fixe par étape',
+        desc: 'Chiffré dans le document de périmètre. Les changements sont chiffrés avant d’être réalisés, jamais facturés à l’heure.',
+      },
+      {
+        title: 'Tout vous appartient',
+        desc: 'Code, configuration et données sont remis à la fin. Aucune licence n’est détenue par nous.',
+      },
+      {
+        title: '30 jours après la mise en service',
+        desc: 'Le support est inclus le temps que votre équipe prenne ses marques.',
+      },
+    ],
+    faqLabel: 'Questions',
+    faqHeading: 'Avant de nous contacter',
+    faqIntro:
+      'Les questions qui décident de la réussite d’un projet. Si la vôtre n’y est pas, posez-la directement.',
+    faqs: [
+      {
+        q: 'Comment un projet est-il chiffré ?',
+        a: 'Il n’y a pas de tarif public : deux projets avec les mêmes modules diffèrent par la qualité des données et la taille de l’équipe. Après l’appel, nous rédigeons un périmètre et chiffrons un prix fixe par étape. Sans facturation horaire.',
+      },
+      {
+        q: 'Combien de temps prend un projet ?',
+        a: 'Une landing page se compte en jours, un site vitrine en quatre à huit semaines, un système de gestion en deux à quatre mois, une application en six à douze semaines. Le calendrier du périmètre est daté, vous pouvez nous y tenir.',
+      },
+      {
+        q: 'Le code et les données nous appartiennent-ils ?',
+        a: 'Oui. Dépôts, comptes, documentation et données sont transférés à la remise. Nous ne détenons aucune licence sur votre travail.',
+      },
+      {
+        q: 'Pouvez-vous travailler avec notre équipe ou notre agence ?',
+        a: 'Oui. Nous travaillons aux côtés d’équipes internes, reprenons un projet inachevé après audit, ou prenons une couche, les intégrations par exemple, pendant que votre équipe garde le reste.',
+      },
+      {
+        q: 'Et si nous ne savons pas quel service nous faut ?',
+        a: 'C’est l’objet du premier appel. La plupart des projets commencent par un service et en révèlent deux : un site qui a besoin d’un CRM derrière, ou un ERP dont il faut exploiter les données.',
+      },
+      {
+        q: 'Que se passe-t-il après le lancement ?',
+        a: 'Une fenêtre de support de 30 jours est incluse. Ensuite, vous pouvez passer à un contrat de maintenance ou prendre le paquet de remise et l’exploiter en interne.',
+      },
+    ],
+    ctaHeading: 'Prêt à remplacer le système D ?',
+    ctaLabel: 'Réserver un appel de 30 minutes',
   },
 };
 

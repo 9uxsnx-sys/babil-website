@@ -1,12 +1,12 @@
 import type { Locale } from './locale';
 
 export const serviceSlugs = [
-  'web-design',
-  'business-systems',
+  'websites',
+  'web-apps',
   'mobile-apps',
+  'business-systems',
+  'integrations',
   'ai-automation',
-  'smart-security',
-  'b2b',
 ] as const;
 
 export type ServiceSlug = (typeof serviceSlugs)[number];
@@ -17,6 +17,15 @@ export function isServiceSlug(value: string): value is ServiceSlug {
 
 export const servicePath = (slug: ServiceSlug) => `/services/${slug}`;
 
+export const servicePillarMap: Record<ServiceSlug, string> = {
+  websites: 'build',
+  'web-apps': 'build',
+  'mobile-apps': 'build',
+  'business-systems': 'systems',
+  integrations: 'systems',
+  'ai-automation': 'intelligence',
+};
+
 interface ServiceCopy {
   name: string;
   short: string;
@@ -24,67 +33,67 @@ interface ServiceCopy {
 
 export const servicesCopy: Record<Locale, Record<ServiceSlug, ServiceCopy>> = {
   en: {
-    'web-design': {
+    websites: {
       name: 'Websites & E-commerce',
       short:
-        'High-performance websites, content-managed platforms and online stores engineered for speed, search and conversion.',
+        'Marketing sites, content-managed platforms and online stores built for speed, search and conversion.',
+    },
+    'web-apps': {
+      name: 'Web Apps & Platforms',
+      short:
+        'Portals, dashboards and internal tools that replace manual work with software your team actually uses.',
+    },
+    'mobile-apps': {
+      name: 'Mobile Apps',
+      short:
+        'Native and cross-platform apps for iOS and Android, connected to your data in real time.',
     },
     'business-systems': {
       name: 'Business Systems & ERP',
       short:
         'Custom CRM, inventory, invoicing and operations software that replaces spreadsheets and disconnected tools.',
     },
-    'mobile-apps': {
-      name: 'Mobile Apps',
+    integrations: {
+      name: 'Systems Integration & Data',
       short:
-        'Native and cross-platform apps for iOS and Android, connected to your business data in real time.',
+        'APIs, migrations and connectors that make the tools you already own share one source of truth.',
     },
     'ai-automation': {
-      name: 'AI & Automation',
+      name: 'AI & Workflow Automation',
       short:
-        'AI agents, workflow automation and internal search that remove repetitive work from your team.',
-    },
-    'smart-security': {
-      name: 'Smart Security',
-      short:
-        'Access control, biometrics, smart locks and asset tracking for sites that need real protection.',
-    },
-    b2b: {
-      name: 'B2B & IT Consultancy',
-      short:
-        'IT governance, CIO services, project oversight and cybersecurity for enterprise growth.',
+        'AI agents and workflow automation that remove repetitive work from your team, with a human in the loop.',
     },
   },
   fr: {
-    'web-design': {
+    websites: {
       name: 'Sites web & e-commerce',
       short:
-        'Sites vitrines performants, plateformes administrables et boutiques en ligne conçues pour la vitesse, le référencement et la conversion.',
+        'Sites vitrines, plateformes administrables et boutiques en ligne conçus pour la vitesse, le référencement et la conversion.',
     },
-    'business-systems': {
-      name: 'Systèmes de gestion & ERP',
+    'web-apps': {
+      name: 'Applications web & plateformes',
       short:
-        'CRM, gestion de stock, facturation et logiciels métier sur mesure qui remplacent les tableurs et les outils dispersés.',
+        'Portails, tableaux de bord et outils internes qui remplacent le travail manuel par un logiciel réellement utilisé.',
     },
     'mobile-apps': {
       name: 'Applications mobiles',
       short:
         'Applications natives et multiplateformes pour iOS et Android, connectées en temps réel à vos données.',
     },
+    'business-systems': {
+      name: 'Systèmes de gestion & ERP',
+      short:
+        'CRM, gestion de stock, facturation et logiciels métier sur mesure qui remplacent les tableurs et les outils dispersés.',
+    },
+    integrations: {
+      name: 'Intégration de systèmes & données',
+      short:
+        'API, migrations et connecteurs pour que vos outils existants partagent une seule source de vérité.',
+    },
     'ai-automation': {
       name: 'IA & automatisation',
       short:
-        'Agents IA, automatisation des flux et recherche interne qui libèrent votre équipe des tâches répétitives.',
-    },
-    'smart-security': {
-      name: 'Sécurité intelligente',
-      short:
-        "Contrôle d'accès, biométrie, serrures connectées et suivi des actifs pour les sites qui exigent une vraie protection.",
-    },
-    b2b: {
-      name: 'Conseil B2B & IT',
-      short:
-        'Gouvernance IT, direction informatique externalisée, pilotage de projets et cybersécurité pour la croissance.',
+        'Agents IA et automatisation des flux qui libèrent votre équipe des tâches répétitives, avec validation humaine.',
     },
   },
 };

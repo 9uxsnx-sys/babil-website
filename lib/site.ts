@@ -14,5 +14,5 @@ export const SITE = {
     country: 'DZ',
   },
   logo: '/logo.png',
-  ogImage: '/og-image.jpg',
+  ogImage: '/og-image.png',
 } as const;

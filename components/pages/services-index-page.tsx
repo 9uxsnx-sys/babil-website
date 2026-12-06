@@ -1,81 +1,143 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Bot, Boxes, Briefcase, Globe, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { useLocale, useLocaleHref } from '@/components/providers/app-providers';
 import { servicesPageCopy } from '@/lib/content';
-import { servicesCopy, serviceSlugs, servicePath, type ServiceSlug } from '@/lib/services';
-import { DotPattern } from '@/components/ui/background-patterns';
-
-const icons: Record<ServiceSlug, typeof Globe> = {
-  'web-design': Globe,
-  'business-systems': Boxes,
-  'mobile-apps': Smartphone,
-  'ai-automation': Bot,
-  'smart-security': ShieldCheck,
-  b2b: Briefcase,
-};
+import { serviceSlugs } from '@/lib/services';
+import {
+  Eyebrow,
+  ProcessSection,
+  SectionLabel,
+  ServiceCard,
+} from '@/components/design/section-kit';
 
 export default function ServicesIndexPage() {
   const locale = useLocale();
   const href = useLocaleHref();
   const copy = servicesPageCopy[locale];
-  const exploreLabel = locale === 'fr' ? 'Découvrir' : 'Explore service';
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-white pb-24 pt-32 text-black dark:bg-black dark:text-white md:pt-40">
-      <DotPattern className="opacity-30 [mask-image:radial-gradient(700px_circle_at_top,white,transparent)]" width={20} height={20} />
+    <div className="bg-white text-black dark:bg-black dark:text-white">
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-neutral-200 dark:border-neutral-800">
+        <div className="blueprint-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_20%,transparent_95%)]" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-16 max-w-3xl md:mb-20">
-          <div className="mb-6 flex items-center gap-3">
-            <div className="h-3 w-3 rounded-full bg-black dark:bg-white" />
-            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
-              {copy.eyebrow}
-            </span>
-          </div>
-          <h1 className="mb-6 text-5xl font-black uppercase leading-[0.9] tracking-tighter md:text-7xl">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-32 md:px-8 md:pb-20 md:pt-40">
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
+
+          <h1 className="max-w-5xl text-[2.5rem] font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl lg:text-[4.25rem]">
             {copy.title}
           </h1>
-          <p className="text-lg font-medium leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-xl">
+
+          <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-lg">
             {copy.intro}
           </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              href={href('/contact')}
+              className="group inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+            >
+              {copy.ctaLabel}
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-100 hover:text-black dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-white"
+            >
+              {copy.servicesHeading}
+              <ArrowDown className="size-3.5" />
+            </a>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {serviceSlugs.map((slug, index) => {
-            const Icon = icons[slug];
-            const service = servicesCopy[locale][slug];
+      {/* 01 THE SERVICES */}
+      <section
+        id="services"
+        className="border-b border-neutral-200 py-20 dark:border-neutral-800 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <SectionLabel index="01">{copy.servicesLabel}</SectionLabel>
+              <h2 className="text-3xl font-black uppercase tracking-[-0.03em] md:text-5xl">
+                {copy.servicesHeading}
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+              {copy.servicesIntro}
+            </p>
+          </div>
 
-            return (
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceSlugs.map((slug) => (
+              <ServiceCard key={slug} slug={slug} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 02 HOW IT RUNS */}
+      <ProcessSection
+        index="02"
+        label={copy.processLabel}
+        heading={copy.processHeading}
+        intro={copy.processIntro}
+        steps={copy.process}
+        ctaLabel={copy.ctaLabel}
+      />
+
+      {/* 03 FAQ */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-12 lg:gap-20">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
+              <SectionLabel index="03">{copy.faqLabel}</SectionLabel>
+              <h2 className="text-3xl font-black uppercase tracking-[-0.03em] md:text-5xl">
+                {copy.faqHeading}
+              </h2>
+              <p className="mt-6 max-w-xs text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                {copy.faqIntro}
+              </p>
               <Link
-                key={slug}
-                href={href(servicePath(slug))}
-                className="group flex flex-col justify-between rounded-2xl border border-neutral-200 bg-neutral-50 p-8 transition-all hover:-translate-y-1 hover:border-black hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900/50 dark:hover:border-white"
+                href={href('/contact')}
+                className="group mt-6 inline-flex items-center gap-2 border-b border-black pb-1 text-[10px] font-bold uppercase tracking-[0.18em] dark:border-white"
               >
-                <div>
-                  <div className="mb-10 flex items-start justify-between">
-                    <Icon className="size-8" strokeWidth={1.25} />
-                    <span className="font-mono text-xs font-bold text-neutral-300 dark:text-neutral-700">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h2 className="mb-3 text-2xl font-bold uppercase leading-tight tracking-tight">
-                    {service.name}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {service.short}
-                  </p>
-                </div>
-                <div className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-black dark:group-hover:text-white">
-                  {exploreLabel}
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
+                {copy.ctaLabel}
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
-            );
-          })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <Accordion type="single" collapsible className="w-full">
+              {copy.faqs.map((faq, index) => (
+                <AccordionItem key={faq.q} value={`faq-${index}`}>
+                  <AccordionTrigger className="py-6 text-left hover:no-underline">
+                    <span className="flex flex-1 items-start gap-5 pr-6">
+                      <span className="pt-1 font-mono text-[10px] text-neutral-400">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-base font-bold leading-snug md:text-lg">{faq.q}</span>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6 pl-10 pr-6 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-base">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

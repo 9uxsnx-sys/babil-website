@@ -31,8 +31,82 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #111111;
   outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Blueprint grid used by the service pages */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+@keyframes babil-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: babil-marquee 42s linear infinite;
+}
+
+@keyframes babil-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.animate-dash {
+  animation: babil-dash 12s linear infinite;
+}
+
+@keyframes babil-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-node-pulse {
+  animation: babil-pulse 4s ease-in-out infinite;
+}
+
+.outline-text {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Blueprint grid for inverted (black) surfaces */
+.blueprint-grid-invert {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .blueprint-grid-invert {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

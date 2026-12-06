@@ -1,24 +1,22 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLocaleHref } from "../providers/app-providers";
-import { InteractiveHoverButton } from "./interactive-hover-button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { GridPattern, DotPattern } from "./background-patterns";
 import { useTranslation } from "react-i18next";
 import { cn } from "../../lib/utils";
+import { Eyebrow } from "@/components/design/section-kit";
 
 export default function TitleComponent() {
   const { t, i18n } = useTranslation();
   const href = useLocaleHref();
-  const router = useRouter();
-  const go = (path: string) => router.push(href(path));
   const isFr = i18n.language.startsWith('fr');
 
   return (
-    <section className="relative w-full bg-white dark:bg-black text-black dark:text-white pt-32 pb-12 md:pt-48 md:pb-24 transition-colors duration-300 overflow-hidden">
+    <section className="relative w-full bg-white dark:bg-black text-black dark:text-white pt-32 pb-16 md:pt-40 md:pb-20 transition-colors duration-300 overflow-hidden">
         
         {/* Background Pattern */}
         <GridPattern 
@@ -41,17 +39,15 @@ export default function TitleComponent() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
-                            className="flex items-center gap-3 mb-8"
                          >
-                            <div className="h-3 w-3 bg-black dark:bg-white rounded-full"></div>
-                            <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">{t('hero.eyebrow')}</span>
+                            <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
                          </motion.div>
 
                         <motion.h1 
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.1 }}
-                            className="font-black uppercase tracking-tighter mb-8 leading-[0.95] text-4xl md:text-6xl lg:text-[4.5rem]"
+                            className="font-black uppercase tracking-[-0.04em] mb-8 leading-[0.92] text-4xl md:text-6xl lg:text-[4rem]"
                         >
                             {t('hero.title_line1')} <br />
                             {t('hero.title_line2')} <br />
@@ -75,55 +71,23 @@ export default function TitleComponent() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.3 }} 
-                            className={cn(
-                                "flex flex-wrap gap-4",
-                                // Tighter gap for French on mobile to encourage side-by-side fit
-                                isFr && "gap-2 sm:gap-4"
-                            )}
+                            className="flex flex-wrap items-center gap-3"
                         >
-                            <InteractiveHoverButton 
-                                text={t('hero.start_project')}
-                                inverse
-                                onClick={() => go('/contact')}
-                                className={cn(
-                                    // French adjustments: tighter padding and smaller text on mobile to fit side-by-side
-                                    isFr && "px-4 md:px-8 text-xs sm:text-sm min-w-0"
-                                )}
-                            />
-                            <button 
-                                onClick={() => go('/services')}
-                                className={cn(
-                                    "px-8 py-3 rounded-full border border-neutral-200 dark:border-neutral-800 text-sm font-bold uppercase tracking-widest hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors",
-                                    // French adjustments: consistent with the primary button
-                                    isFr && "px-4 text-xs sm:text-sm"
-                                )}
+                            <Link
+                                href={href('/contact')}
+                                className="group inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+                            >
+                                {t('hero.start_project')}
+                                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                            <Link
+                                href={href('/services')}
+                                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-100 hover:text-black dark:border-neutral-700 dark:text-neutral-300 dark:hover:border-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-white"
                             >
                                 {t('hero.our_services')}
-                            </button>
+                            </Link>
                         </motion.div>
                     </div>
-
-                    {/* Stats Row */}
-                    <motion.div 
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 0.5 }}
-                        className="flex items-center gap-8 md:gap-16 pt-8 border-t border-neutral-200 dark:border-neutral-800"
-                    >
-                        <div>
-                            <h3 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">24/7</h3>
-                            <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-neutral-500 mt-2">{t('hero.stats.active_partners')}</p>
-                        </div>
-                        <div>
-                            <h3 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">100%</h3>
-                            <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-neutral-500 mt-2">{t('hero.stats.process_opt')}</p>
-                        </div>
-                         <div className="hidden md:block">
-                            <h3 className="text-4xl md:text-5xl font-black tracking-tighter leading-none">2x</h3>
-                            <p className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-neutral-500 mt-2">{t('hero.stats.revenue_impact')}</p>
-                        </div>
-                    </motion.div>
-
                 </div>
 
                 {/* RIGHT COLUMN: Feature Card Style */}
@@ -134,7 +98,7 @@ export default function TitleComponent() {
                     className="relative hidden lg:block"
                 >
                     {/* The Card */}
-                    <div className="bg-neutral-100 dark:bg-neutral-900 rounded-[2.5rem] p-12 h-[700px] relative overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div className="bg-neutral-100 dark:bg-neutral-900 rounded-2xl p-12 min-h-[560px] relative overflow-hidden flex flex-col justify-between">
                         
                         {/* Background Decoration inside card */}
                         <DotPattern 
@@ -200,7 +164,7 @@ export default function TitleComponent() {
                     </div>
 
                     {/* Decorative element behind card */}
-                    <div className="absolute -z-10 -bottom-6 -right-6 w-full h-full rounded-[2.5rem] border border-neutral-200 dark:border-neutral-800"></div>
+                    <div className="absolute -z-10 -bottom-6 -right-6 w-full h-full rounded-2xl border border-neutral-200 dark:border-neutral-800"></div>
                 </motion.div>
 
             </div>

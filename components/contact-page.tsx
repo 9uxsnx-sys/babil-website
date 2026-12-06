@@ -1,114 +1,115 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useLocaleHref } from './providers/app-providers';
 import { SITE } from '@/lib/site';
+import { Eyebrow, SectionLabel } from '@/components/design/section-kit';
 
 export default function ContactPage() {
   const { t } = useTranslation();
-  const href = useLocaleHref();
+
+  const details = [
+    { icon: Mail, label: t('contact.email'), value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: Phone, label: t('contact.call'), value: SITE.phoneDisplay, href: `tel:${SITE.phone}` },
+    {
+      icon: MapPin,
+      label: t('contact.location'),
+      value: 'Commercial center, Mohammedia Mall, floor 3',
+      href: 'https://maps.app.goo.gl/L1XWjkzWTyHfVM7V9',
+    },
+  ];
+
+  const socials = [
+    { label: 'Instagram', href: 'https://www.instagram.com/babil__inc?igsh=bWQ3M3hkY2thbmph' },
+    { label: 'WhatsApp', href: 'https://wa.me/213774276750' },
+  ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white pt-24 pb-12 transition-colors duration-300 font-sans">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        
-        {/* Header Block */}
-        <div className="mb-16 md:mb-24">
-            <Link
-              href={href('/')}
-              className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-neutral-500 hover:text-black dark:hover:text-white transition-colors mb-8"
-            >
-              <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
-              {t('contact.back')}
-            </Link>
-            <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 leading-none md:leading-[0.9]">
-              {t('contact.title')}
-            </h1>
-            <p className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed font-medium">
-              {t('contact.desc')}
-            </p>
+    <div className="bg-white text-black dark:bg-black dark:text-white">
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-neutral-200 dark:border-neutral-800">
+        <div className="blueprint-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_20%,transparent_95%)]" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-32 md:px-8 md:pb-20 md:pt-40">
+          <Eyebrow>{t('contact.eyebrow')}</Eyebrow>
+
+          <h1 className="max-w-4xl text-[2.5rem] font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl lg:text-[4.25rem]">
+            {t('contact.title')}
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-lg">
+            {t('contact.desc')}
+          </p>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            
-            {/* Left: Contact Details */}
-            <div className="lg:col-span-5 flex flex-col gap-12 justify-between">
-                
-                <div className="space-y-10">
-                    <div className="border-t border-neutral-200 dark:border-neutral-800 pt-8">
-                        <div className="flex items-center gap-3 mb-4 text-neutral-400">
-                             <Mail className="size-5" />
-                             <span className="text-xs font-bold uppercase tracking-widest">{t('contact.email')}</span>
-                        </div>
-                        <a href={`mailto:${SITE.email}`} className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors underline decoration-neutral-200 dark:decoration-neutral-800 decoration-2 underline-offset-4">
-                            {SITE.email}
-                        </a>
-                    </div>
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+            {/* Details */}
+            <div className="lg:col-span-5">
+              <SectionLabel index="01">{t('contact.details')}</SectionLabel>
 
-                     <div className="border-t border-neutral-200 dark:border-neutral-800 pt-8">
-                        <div className="flex items-center gap-3 mb-4 text-neutral-400">
-                             <Phone className="size-5" />
-                             <span className="text-xs font-bold uppercase tracking-widest">{t('contact.call')}</span>
-                        </div>
-                        <a href={`tel:${SITE.phone}`} className="text-2xl md:text-3xl font-bold hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors">
-                            {SITE.phoneDisplay}
-                        </a>
-                    </div>
+              <div>
+                {details.map(({ icon: Icon, label, value, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="group flex flex-col gap-2 border-t border-neutral-200 py-6 dark:border-neutral-800 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                  >
+                    <span className="flex shrink-0 items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+                      <Icon className="size-4" />
+                      {label}
+                    </span>
+                    <span className="text-base font-bold tracking-tight transition-colors group-hover:text-neutral-500 dark:group-hover:text-neutral-400 md:text-lg">
+                      {value}
+                    </span>
+                  </a>
+                ))}
+              </div>
 
-                     <div className="border-t border-neutral-200 dark:border-neutral-800 pt-8">
-                        <div className="flex items-center gap-3 mb-4 text-neutral-400">
-                             <MapPin className="size-5" />
-                             <span className="text-xs font-bold uppercase tracking-widest">{t('contact.location')}</span>
-                        </div>
-                        <a href="https://maps.app.goo.gl/L1XWjkzWTyHfVM7V9" target="_blank" rel="noopener noreferrer" className="text-xl md:text-2xl font-bold text-neutral-800 dark:text-neutral-200 leading-tight hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors underline decoration-neutral-200 dark:decoration-neutral-800 decoration-2 underline-offset-4">
-                            commercial center<br/>
-                            Mohammedia Mall<br/>
-                            floor 3
-                        </a>
-                    </div>
+              <div className="mt-14">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+                  {t('contact.follow')}
+                </p>
+                <div>
+                  {socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between border-t border-neutral-200 py-5 dark:border-neutral-800"
+                    >
+                      <span className="text-sm font-bold uppercase tracking-[0.18em]">
+                        {social.label}
+                      </span>
+                      <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                    </a>
+                  ))}
                 </div>
-
-                {/* Social Links */}
-                <div className="mt-8 lg:mt-auto">
-                    <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-6">{t('contact.follow')}</p>
-                    <div className="flex flex-col gap-4">
-                        <SocialLink href="https://www.instagram.com/babil__inc?igsh=bWQ3M3hkY2thbmph" label="Instagram" />
-                        <SocialLink href="https://wa.me/213774276750" label="WhatsApp" />
-                    </div>
-                </div>
+              </div>
             </div>
 
-            {/* Right: Calendly Container */}
+            {/* Booking */}
             <div className="lg:col-span-7">
-                <div className="bg-neutral-100 dark:bg-neutral-900 rounded-[2.5rem] p-2 md:p-4 h-[650px] md:h-[750px] relative overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-sm">
-                     <iframe
-                        src={`${SITE.calendly}?hide_event_type_details=1&hide_gdpr_banner=1`}
-                        width="100%"
-                        height="100%"
-                        title="Book a Consultation"
-                        loading="lazy"
-                        className="w-full h-full rounded-[2rem] bg-white border-0"
-                     ></iframe>
-                </div>
-            </div>
+              <SectionLabel index="02">{t('contact.book')}</SectionLabel>
 
+              <div className="h-[620px] rounded-2xl border border-neutral-200 p-2 dark:border-neutral-800 md:h-[720px]">
+                <iframe
+                  src={`${SITE.calendly}?hide_event_type_details=1&hide_gdpr_banner=1`}
+                  width="100%"
+                  height="100%"
+                  title="Book a Consultation"
+                  loading="lazy"
+                  className="h-full w-full rounded-xl border-0 bg-white"
+                />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
-}
-
-function SocialLink({ href, label }: { href: string, label: string }) {
-    return (
-        <a 
-            href={href} 
-            className="group flex items-center justify-between w-full p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:border-transparent transition-all duration-300"
-        >
-            <span className="font-bold uppercase tracking-wider">{label}</span>
-            <ArrowUpRight className="size-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-        </a>
-    )
 }

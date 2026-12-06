@@ -5,30 +5,24 @@ export const resources = {
       menu: {
         home: "Home",
         services: "Services",
-        about: "About",
         contact: "Contact Us"
       },
       hero: {
-        eyebrow: "Global Business Solutions",
-        title_line1: "Scalable",
-        title_line2: "Business",
-        title_line3: "Solutions.",
-        description: "We engineer comprehensive digital ecosystems, high-performance web platforms, and custom software infrastructure to drive enterprise growth.",
-        start_project: "Start Project",
-        our_services: "Our Services",
-        stats: {
-          active_partners: "Dedicated Support",
-          process_opt: "Process Optimization",
-          revenue_impact: "Revenue Impact"
-        },
+        eyebrow: "Digital engineering studio",
+        title_line1: "Websites.",
+        title_line2: "Systems.",
+        title_line3: "Automation.",
+        description: "One team builds the site, the system behind it and the automation on top. Fixed price per stage, and everything is handed over in your name.",
+        start_project: "Start a project",
+        our_services: "Our services",
         card: {
-          tag: "Business Operational",
-          title: "Enterprise Architecture",
-          desc: "Empowering organizations with code that scales. Security, efficiency, and reliability are standard.",
+          tag: "How we work",
+          title: "No surprises.",
+          desc: "Every project starts with an audit of how your business runs today. You get a written scope and a price per stage before anything is built.",
           list: {
-            custom_arch: "Custom Software Architecture",
-            auto_logic: "Automated Business Logic",
-            data_sys: "Integrated Data Systems"
+            custom_arch: "Written scope before build",
+            auto_logic: "Fixed price per stage",
+            data_sys: "Code and data handed over"
           }
         }
       },
@@ -43,7 +37,7 @@ export const resources = {
         }
       },
       home: {
-        marquee: "WEB DESIGN & DEV ✦ PLATFORM ENGINEERING ✦ BUSINESS SYSTEMS ✦ MOBILE APPS ✦ B2B ✦ SMART SECURITY ✦",
+        marquee: "WEBSITES · WEB APPS · MOBILE APPS · BUSINESS SYSTEMS · INTEGRATIONS · AI AUTOMATION ·",
         capabilities: {
           title: "Our Capabilities",
           desc: "Comprehensive digital solutions engineered for growth. Choose your path.",
@@ -74,6 +68,7 @@ export const resources = {
           ip: "Full Ownership"
         },
         impact: {
+          label: "Impact",
           projects: "Custom Code",
           delivery: "Technical Debt",
           uptime: "Dedicated Support",
@@ -86,6 +81,8 @@ export const resources = {
           }
         },
         disciplines: {
+          label: "Approach",
+          heading: "Design, engineering and systems, under one roof.",
           d01: { title: "Design", desc: "UI/UX, Interactions, Brand Identity. We craft interfaces that are intuitive and visually stunning." },
           d02: { title: "Engineering", desc: "Frontend, Backend, DevOps. Robust code that scales with your business needs." },
           d03: { title: "Systems", desc: "Platform Architecture, Automation, Data Structures. Building the foundation for operational efficiency." }
@@ -93,24 +90,28 @@ export const resources = {
       },
       contact: {
         back: "Back Home",
-        title: "Let's Build The Future.",
-        desc: "Ready to scale your operations? Schedule a consultation with our engineering team to discuss your project requirements.",
-        email: "Email Us",
-        call: "Call Us",
-        location: "HQ Location",
-        follow: "Follow Updates"
+        eyebrow: "Contact",
+        title: "Tell us what is slowing you down.",
+        desc: "Thirty minutes on how you work and where the time is lost. You leave with an honest answer on whether we are the right fit.",
+        details: "Details",
+        book: "Book a call",
+        email: "Email",
+        call: "Phone",
+        location: "Office",
+        follow: "Elsewhere"
       },
       faqs: {
         title: "FAQs",
-        desc: "Everything you need to know about our engineering protocols, billing structure, and deliverables.",
+        label: "Questions",
+        desc: "How we scope, price and hand over a project.",
         support: "Contact Support",
         still_questions: "Still have questions?",
         contact_us: "Contact Us",
-        q1: { q: "How does your subscription model work?", a: "We offer flexible project-based pricing and retainer models. For continuous support and development, our retainer packages provide a set number of hours per month at a discounted rate." },
-        q2: { q: "Do you offer post-launch support?", a: "Yes, every project comes with a comprehensive warranty period. We also offer dedicated maintenance packages to ensure your systems remain secure and up-to-date." },
-        q3: { q: "How long does a typical project take?", a: "Timelines vary by complexity. A simple web platform might take 2-4 weeks, while a complex system integration or enterprise platform could take 8-12 weeks. We provide detailed roadmaps before starting." },
-        q4: { q: "Can you integrate with our existing systems?", a: "Absolutely. Our engineering team specializes in API integrations and legacy system modernization. We can connect with your CRM, ERP, or any other third-party tools." },
-        q5: { q: "What is your refund policy?", a: "We work with a milestone-based payment structure. If you are not satisfied with a milestone delivery, we will revise it until it meets your requirements as per our contract terms." }
+        q1: { q: "How is a project priced?", a: "There is no public price list. After the first call we write a scope document and quote a fixed price per stage. Changes are quoted before they are built, never billed by the hour." },
+        q2: { q: "What happens after launch?", a: "A 30-day support window is included. After that you can move to a maintenance contract or take the handover package and run it in-house." },
+        q3: { q: "How long does a project take?", a: "Days for a landing page, four to eight weeks for a site, two to four months for a business system, six to twelve weeks for an app. The dates sit in the scope document." },
+        q4: { q: "Can you work with our existing tools?", a: "Yes. We connect to CRMs, ERPs, payment providers and internal tools through their APIs, and migrate the data when a system is replaced." },
+        q5: { q: "Do we own the code and the data?", a: "Yes. Repositories, accounts, documentation and data are transferred to you at handover. We hold no licence over your work." }
       },
       category_faqs: {
         web: {
@@ -155,9 +156,14 @@ export const resources = {
           ]
         }
       },
+      closingCta: {
+        home: "Ready to replace the patchwork?",
+        contact: "Ready to talk it through?"
+      },
       footer: {
         ready: "Ready to",
         scale: "Scale Up?",
+        next_step: "Next step",
         desc: "Whether you need a simple landing page or a complex enterprise system, we are ready to build it.",
         get_in_touch: "Get in Touch",
         rights: "All rights reserved.",
@@ -166,11 +172,10 @@ export const resources = {
           company: "Company",
           legal: "Legal"
         },
-        about: "About Us",
         contact: "Contact",
         privacy: "Privacy Policy",
         terms: "Terms of Service",
-        tagline: "Websites, business systems, mobile apps and secure infrastructure — engineered to last."
+        tagline: "Websites, business systems, mobile apps and secure infrastructure, engineered to last."
       },
       common: {
         back_services: "Back to Services",
@@ -259,30 +264,24 @@ export const resources = {
       menu: {
         home: "Accueil",
         services: "Services",
-        about: "À propos",
         contact: "Contact"
       },
       hero: {
-        eyebrow: "Solutions Globales d'Entreprise",
-        title_line1: "Solutions",
-        title_line2: "D'Entreprise",
-        title_line3: "Scalables.",
-        description: "Nous concevons des écosystèmes numériques complets, des plateformes web performantes et des infrastructures logicielles sur mesure pour stimuler la croissance des entreprises.",
+        eyebrow: "Studio d’ingénierie digitale",
+        title_line1: "Sites.",
+        title_line2: "Systèmes.",
+        title_line3: "Automation.",
+        description: "Une seule équipe construit le site, le système derrière et l’automatisation au-dessus. Prix fixe par étape, et tout est remis à votre nom.",
         start_project: "Démarrer un projet",
-        our_services: "Nos Services",
-        stats: {
-          active_partners: "Support Dédié",
-          process_opt: "Optimisation Process",
-          revenue_impact: "Impact Revenus"
-        },
+        our_services: "Nos services",
         card: {
-          tag: "Opérations Commerciales",
-          title: "Architecture d'Entreprise",
-          desc: "Habiliter les organisations avec du code évolutif. Sécurité, efficacité et fiabilité sont nos standards.",
+          tag: "Notre méthode",
+          title: "Aucune surprise.",
+          desc: "Chaque projet commence par un audit de votre fonctionnement actuel. Vous recevez un périmètre écrit et un prix par étape avant toute construction.",
           list: {
-            custom_arch: "Architecture Logicielle Sur Mesure",
-            auto_logic: "Logique Métier Automatisée",
-            data_sys: "Systèmes de Données Intégrés"
+            custom_arch: "Périmètre écrit avant le code",
+            auto_logic: "Prix fixe par étape",
+            data_sys: "Code et données remis"
           }
         }
       },
@@ -297,7 +296,7 @@ export const resources = {
         }
       },
       home: {
-        marquee: "WEB DESIGN & DEV ✦ INGÉNIERIE PLATEFORME ✦ SYSTÈMES BUSINESS ✦ APPS MOBILES ✦ B2B ✦ SÉCURITÉ INTELLIGENTE ✦",
+        marquee: "SITES WEB · APPLICATIONS WEB · APPLICATIONS MOBILES · SYSTÈMES DE GESTION · INTÉGRATIONS · AUTOMATISATION IA ·",
         capabilities: {
           title: "Nos Capacités",
           desc: "Des solutions numériques complètes conçues pour la croissance. Choisissez votre voie.",
@@ -328,6 +327,7 @@ export const resources = {
           ip: "Propriété Totale"
         },
         impact: {
+          label: "Impact",
           projects: "Code Sur Mesure",
           delivery: "Dette Technique",
           uptime: "Support Dédié",
@@ -340,6 +340,8 @@ export const resources = {
           }
         },
         disciplines: {
+          label: "Approche",
+          heading: "Design, ingénierie et systèmes, sous le même toit.",
           d01: { title: "Design", desc: "UI/UX, Interactions, Identité. Nous créons des interfaces intuitives et visuellement époustouflantes." },
           d02: { title: "Ingénierie", desc: "Frontend, Backend, DevOps. Un code robuste qui évolue avec vos besoins commerciaux." },
           d03: { title: "Systèmes", desc: "Architecture de Plateforme, Automatisation, Structures de Données. Bâtir les fondations de l'efficacité opérationnelle." }
@@ -347,24 +349,28 @@ export const resources = {
       },
       contact: {
         back: "Retour Accueil",
-        title: "Construisons le Futur.",
-        desc: "Prêt à passer à l'échelle ? Planifiez une consultation avec notre équipe d'ingénieurs pour discuter de votre projet.",
-        email: "Écrivez-nous",
-        call: "Appelez-nous",
-        location: "Siège Social",
-        follow: "Suivre les Mises à Jour"
+        eyebrow: "Contact",
+        title: "Dites-nous ce qui vous ralentit.",
+        desc: "Trente minutes sur votre façon de travailler et où le temps se perd. Vous repartez avec une réponse honnête sur notre adéquation.",
+        details: "Coordonnées",
+        book: "Réserver un appel",
+        email: "E-mail",
+        call: "Téléphone",
+        location: "Bureau",
+        follow: "Ailleurs"
       },
       faqs: {
         title: "FAQs",
-        desc: "Tout ce que vous devez savoir sur nos protocoles d'ingénierie, notre facturation et nos livrables.",
+        label: "Questions",
+        desc: "Comment nous cadrons, chiffrons et remettons un projet.",
         support: "Contacter le Support",
         still_questions: "Encore des questions ?",
         contact_us: "Nous Contacter",
-        q1: { q: "Comment fonctionne votre modèle d'abonnement ?", a: "Nous proposons une tarification par projet ou des modèles de rétention. Pour un support continu, nos forfaits offrent un nombre d'heures mensuelles à tarif réduit." },
-        q2: { q: "Offrez-vous un support après lancement ?", a: "Oui, chaque projet inclut une période de garantie complète. Nous proposons aussi des forfaits de maintenance pour garder vos systèmes sécurisés." },
-        q3: { q: "Combien de temps dure un projet typique ?", a: "Les délais varient. Une plateforme web simple peut prendre 2-4 semaines, tandis qu'une intégration système complexe peut prendre 8-12 semaines." },
-        q4: { q: "Pouvez-vous intégrer nos systèmes existants ?", a: "Absolument. Notre équipe est spécialisée dans les API et la modernisation de systèmes existants (CRM, ERP, etc.)." },
-        q5: { q: "Quelle est votre politique de remboursement ?", a: "Nous fonctionnons par étapes. Si une étape ne vous satisfait pas, nous la révisons jusqu'à ce qu'elle réponde aux exigences du contrat." }
+        q1: { q: "Comment un projet est-il chiffré ?", a: "Il n’y a pas de tarif public. Après le premier appel, nous rédigeons un périmètre et chiffrons un prix fixe par étape. Les changements sont chiffrés avant d’être réalisés, jamais facturés à l’heure." },
+        q2: { q: "Que se passe-t-il après le lancement ?", a: "Une fenêtre de support de 30 jours est incluse. Ensuite, vous pouvez passer à un contrat de maintenance ou prendre le paquet de remise et l’exploiter en interne." },
+        q3: { q: "Combien de temps prend un projet ?", a: "Quelques jours pour une landing page, quatre à huit semaines pour un site, deux à quatre mois pour un système de gestion, six à douze semaines pour une application. Les dates figurent dans le périmètre." },
+        q4: { q: "Pouvez-vous travailler avec nos outils existants ?", a: "Oui. Nous nous connectons aux CRM, ERP, prestataires de paiement et outils internes via leurs API, et migrons les données quand un système est remplacé." },
+        q5: { q: "Le code et les données nous appartiennent-ils ?", a: "Oui. Dépôts, comptes, documentation et données sont transférés à la remise. Nous ne détenons aucune licence sur votre travail." }
       },
       category_faqs: {
         web: {
@@ -409,9 +415,14 @@ export const resources = {
           ]
         }
       },
+      closingCta: {
+        home: "Prêt à remplacer le bricolage ?",
+        contact: "Prêt à en parler ?"
+      },
       footer: {
         ready: "Prêt à",
         scale: "Passer à l'Échelle ?",
+        next_step: "Étape suivante",
         desc: "Que vous ayez besoin d'une simple landing page ou d'un système d'entreprise complexe, nous sommes prêts à le construire.",
         get_in_touch: "Contactez-nous",
         rights: "Tous droits réservés.",
@@ -420,11 +431,10 @@ export const resources = {
           company: "Entreprise",
           legal: "Mentions légales"
         },
-        about: "À propos",
         contact: "Contact",
         privacy: "Politique de confidentialité",
         terms: "Conditions de service",
-        tagline: "Sites web, systèmes de gestion, applications mobiles et infrastructures sécurisées — conçus pour durer."
+        tagline: "Sites web, systèmes de gestion, applications mobiles et infrastructures sécurisées, conçus pour durer."
       },
       common: {
         back_services: "Retour aux Services",

@@ -56,6 +56,18 @@ const nextConfig = {
         destination: 'https://www.babil-inc.com/:path*',
         permanent: true,
       },
+      { source: '/about', destination: '/', permanent: true },
+      { source: '/fr/about', destination: '/fr', permanent: true },
+      { source: '/services/web-design', destination: '/services/websites', permanent: true },
+      { source: '/fr/services/web-design', destination: '/fr/services/websites', permanent: true },
+      { source: '/services/b2b', destination: '/services', permanent: true },
+      { source: '/fr/services/b2b', destination: '/fr/services', permanent: true },
+      { source: '/services/smart-security', destination: '/services', permanent: true },
+      { source: '/fr/services/smart-security', destination: '/fr/services', permanent: true },
+      { source: '/services/data-analytics', destination: '/services/business-systems', permanent: true },
+      { source: '/fr/services/data-analytics', destination: '/fr/services/business-systems', permanent: true },
+      { source: '/services/support', destination: '/services', permanent: true },
+      { source: '/fr/services/support', destination: '/fr/services', permanent: true },
     ];
   },
 };

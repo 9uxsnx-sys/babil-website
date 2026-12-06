@@ -18,16 +18,17 @@ Marketing website for Babil, built with the Next.js App Router and deployed on V
 | --- | --- |
 | `/` | `/fr` |
 | `/services` | `/fr/services` |
-| `/services/web-design` | `/fr/services/web-design` |
-| `/services/business-systems` | `/fr/services/business-systems` |
+| `/services/websites` | `/fr/services/websites` |
+| `/services/web-apps` | `/fr/services/web-apps` |
 | `/services/mobile-apps` | `/fr/services/mobile-apps` |
+| `/services/business-systems` | `/fr/services/business-systems` |
+| `/services/integrations` | `/fr/services/integrations` |
 | `/services/ai-automation` | `/fr/services/ai-automation` |
-| `/services/smart-security` | `/fr/services/smart-security` |
-| `/services/b2b` | `/fr/services/b2b` |
-| `/about` | `/fr/about` |
 | `/contact` | `/fr/contact` |
 | `/privacy` | `/fr/privacy` |
 | `/terms` | `/fr/terms` |
+
+Retired URLs (`/about`, `/services/web-design`, `/services/b2b`, `/services/smart-security`, `/services/data-analytics`, `/services/support`) permanently redirect in `next.config.mjs`.
 
 ## Project structure
 
@@ -45,7 +46,7 @@ components/
   seo/                  JSON-LD helper
 lib/
   translations.ts       All UI copy (en/fr)
-  content.ts            Long-form page copy (about, legal, services index)
+  content.ts            Long-form page copy (legal, services index)
   seo.ts                Per-page titles, descriptions, canonical, hreflang, OG
   services.ts           Service slugs and short descriptions
   site.ts               Company details (email, phone, address, socials)
@@ -78,8 +79,16 @@ npm start
 - Every page has a unique title, description, canonical URL and `en` / `fr` hreflang alternates.
 - `robots.txt` and `sitemap.xml` are generated automatically from `app/robots.ts` and `app/sitemap.ts`.
 - JSON-LD structured data is emitted for the organisation, website, services, FAQs and breadcrumbs.
+- Open Graph and Twitter cards share one branded 1200×630 image at `public/og-image.png`.
 - Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) are defined in `next.config.mjs`.
 - The apex domain `babil-inc.com` permanently redirects to `https://www.babil-inc.com`.
+
+## Search Console
+
+1. Add `https://www.babil-inc.com` as a property in Google Search Console.
+2. Choose the HTML tag verification method, copy only the `content` value, and set it as `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in the hosting environment.
+3. Rebuild and deploy, then confirm verification.
+4. Submit `https://www.babil-inc.com/sitemap.xml` under Sitemaps.
 
 ## Deployment
 

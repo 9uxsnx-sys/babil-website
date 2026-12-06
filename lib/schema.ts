@@ -1,5 +1,6 @@
 import { SITE } from './site';
 import { absoluteUrl } from './seo';
+import { resources } from './translations';
 import type { Locale } from './locale';
 
 export function organizationSchema() {
@@ -22,12 +23,14 @@ export function organizationSchema() {
     sameAs: [SITE.instagram, SITE.linkedin],
     knowsAbout: [
       'Web development',
+      'Web applications',
+      'Mobile applications',
       'Business systems',
       'ERP',
-      'Mobile applications',
+      'Systems integration',
+      'Data migration',
       'AI automation',
-      'Access control',
-      'IT consultancy',
+      'Workflow automation',
     ],
   };
 }
@@ -90,4 +93,10 @@ export function faqSchema(items: { q: string; a: string }[]) {
       acceptedAnswer: { '@type': 'Answer', text: item.a },
     })),
   };
+}
+
+/** Home page FAQ, sourced from the same strings the section renders. */
+export function homeFaqSchema(locale: Locale) {
+  const faqs = resources[locale].translation.faqs;
+  return faqSchema([faqs.q1, faqs.q2, faqs.q3, faqs.q4, faqs.q5]);
 }

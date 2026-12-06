@@ -134,3 +134,118 @@ Merge/push to `main` → Vercel rebuilds automatically → live in ~1–2 minute
 - [x] Search Console verified, sitemap accepted
 - [ ] All 24 URLs indexed
 - [ ] Analytics recording conversions
+
+---
+
+## 7. Service page — structure audit
+
+**Date:** 5 December 2026 · **Status:** audit complete, restructure pending
+
+### 7.1 Locked service list (8)
+
+| Pillar | Services |
+| --- | --- |
+| Build | Websites & E-commerce · Web Applications · Mobile Apps |
+| Systems | Business Systems & ERP · Systems Integration |
+| Intelligence | AI & Automation · Data & Analytics |
+| Operate | Support & Maintenance |
+
+No ninth service. Physical security, legacy modernisation, dedicated teams and product design stay out of the public catalogue.
+
+### 7.2 Current sections on the Business Systems test page
+
+1. Hero + datasheet strip
+2. The situation (before / after)
+3. What you get (8-tile bento)
+4. What a typical system covers (modules + marquee)
+5. How it runs (sticky process)
+6. Engagement options
+7. Proof (terminal + 3 facts)
+8. Tech marquee
+9. FAQ
+10. Related services
+11. Final CTA
+
+### 7.3 Verdict per section
+
+| # | Section | Verdict | Reason |
+| --- | --- | --- | --- |
+| 1 | Hero | Keep | Position and intent in 5 seconds |
+| 2 | Situation | Keep | Relevance test; structured before/after |
+| 3 | What you get | Merge into Scope | Overlaps with #4 |
+| 4 | Modules | Merge into Scope | Second consecutive list of inclusions |
+| 5 | Process | Keep | Strongest risk-reduction section |
+| 6 | Engagements | Keep, move after proof | Trust before the ask |
+| 7 | Proof | Keep slot, replace content | Terminal mock is capability, not evidence |
+| 8 | Tech marquee | Downgrade to a strip | Texture, not a section |
+| 9 | FAQ | Keep | Objections + rich results |
+| 10 | Related | Keep | Internal linking |
+| 11 | Final CTA | Keep, add next steps | One button with no expectation-setting |
+
+### 7.4 Structural problems
+
+1. **Sections 3 and 4 are the same section twice.** Deliverables and modules are both "what's included". They should be one Scope section with two groups.
+2. **Proof sits after engagements, and isn't proof.** A rendered terminal is a capability statement. The slot is right; the content is a placeholder until a real case study or testimonial exists.
+3. **No guarantee strip.** Warranty, ownership and milestone payments are only on the homepage.
+4. **No "what happens next".** The final CTA doesn't say what occurs after the click.
+
+### 7.5 Target structure
+
+```
+1  Hero
+2  The situation          before / after
+3  Scope                  modules + deliverables, merged
+4  How it runs            process
+5  Proof                  real case study or testimonial
+6  Engagement options     quote only
+7  Guarantee strip        warranty, ownership, milestones
+8  Tech strip             one line
+9  FAQ
+10 Related services
+11 Final CTA + what happens next
+```
+
+Narrative: problem → scope → how → evidence → ask → reassurance → objections → close.
+
+### 7.6 "The situation" — final design
+
+**Purpose:** prove the visitor's problem is understood before any solution is presented. The relevance test.
+
+**Iterations:**
+1. Three dense paragraphs + abstract chaos/order illustration — unscannable, no mirror between pain and outcome.
+2. Two independent columns — pairing implied by proximity, not shown; broken on mobile.
+3. Framed split panel, grey vs black — correct pairing, but still read as a table in a box.
+4. Transformation flows (dashed card → animated connector → solid card) — good semantics, too much UI chrome.
+5. **Final:** full-bleed black interlude. Section label, oversized white headline, then four statements in a 2×2 grid — hairline top border, mono index, pain at `text-2xl` medium weight, outcome below in white/55 with an arrow that slides on hover. Faint blueprint grid masked to the top-left.
+
+**Why this one:** research on premium agency sites converges on black + oversized type; the band becomes a narrative beat between two white chapters, and no cards or connectors are needed. It also fits the existing brand (same black and grid as the hero and final CTA). Mobile stacks to one column.
+
+### 7.7 Implemented structure
+
+**Status:** complete on `/services/business-systems` (EN + FR), build passing.
+
+```
+01  Hero                  ServiceHeroDiagram from the locked set + datasheet strip
+02  The situation         black interlude, 4 pain → outcome statements
+03  Scope                 8 deliverables (left) + 6 modules (right), one section
+04  Proof                 live reference-environment panel + 3 facts
+05  Engagements           3 packages, quote only
+06  Guarantee             4 points: ownership, milestones, fixed scope, 30-day support
+07  Tech strip            marquee
+08  FAQ                   8 questions incl. price and phasing
+09  Related services      3 internal links
+10  Final CTA             + 3 next steps (call → scoping → proposal)
+```
+
+**Content decisions:**
+- Deliverables shortened to 8 single-line items so the list can be scanned.
+- Proof is now honest: "A working system, not a slide deck" backed by the live Odoo environment, not a rendered terminal with invented checkmarks.
+- Two FAQs added per language: how price is set, and whether a single-module start is possible.
+
+### 7.8 Remaining
+
+- [ ] Replace the reference-environment panel with a real case study or named testimonial once one exists
+- [ ] Delete unused `SystemDiagram` and `ChaosOrder` from the template
+- [ ] Apply the finished template to the other 7 services
+- [ ] URL rename plan: `/services/web-design` → `/services/websites`, with 301s
+- [ ] Remove `/services/b2b` and `/services/smart-security` with 301s

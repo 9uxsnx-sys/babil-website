@@ -34,6 +34,12 @@ export default function FAQs() {
                     {/* Header Column */}
                     <div className="lg:col-span-5">
                         <div className="lg:sticky lg:top-32">
+                            <div className="mb-6 flex items-center gap-3">
+                                <span className="font-mono text-[10px] font-bold text-neutral-400">06</span>
+                                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">
+                                    {t('faqs.label')}
+                                </span>
+                            </div>
                             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6 leading-[0.9] text-black dark:text-white">
                                 FAQ<span className="text-neutral-300 dark:text-neutral-700">s</span>
                             </h2>
@@ -44,7 +50,9 @@ export default function FAQs() {
                             <div className="hidden lg:block">
                                 <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">{t('faqs.still_questions')}</p>
                                 <a
-                                    href={`mailto:${SITE.email}`}
+                                    href={SITE.whatsapp}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="group inline-flex items-center gap-2 text-black dark:text-white font-bold text-lg border-b-2 border-transparent hover:border-black dark:hover:border-white transition-all pb-1">
                                     {t('faqs.support')}
                                     <ArrowUpRight className="size-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -85,7 +93,9 @@ export default function FAQs() {
                         <div className="lg:hidden mt-12 border-t border-neutral-200 dark:border-neutral-800 pt-8">
                             <p className="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">{t('faqs.still_questions')}</p>
                             <a
-                                href={`mailto:${SITE.email}`}
+                                href={SITE.whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="group inline-flex items-center gap-2 text-black dark:text-white font-bold text-lg border-b-2 border-transparent hover:border-black dark:hover:border-white transition-all pb-1">
                                 {t('faqs.support')}
                                 <ArrowUpRight className="size-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
