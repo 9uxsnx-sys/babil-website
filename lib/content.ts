@@ -275,7 +275,7 @@ export const legalCopy: Record<Locale, { privacy: LegalDocument; terms: LegalDoc
         {
           heading: '5. Your rights',
           paragraphs: [
-            'You have the right to access, correct or delete the personal data we hold about you, and to object to its processing. To exercise these rights, email babil.agency@gmail.com and we will respond within a reasonable delay.',
+            'You have the right to access, correct or delete the personal data we hold about you, and to object to its processing. To exercise these rights, email hello@babil-inc.com and we will respond within a reasonable delay.',
           ],
         },
         {
@@ -384,7 +384,7 @@ export const legalCopy: Record<Locale, { privacy: LegalDocument; terms: LegalDoc
         {
           heading: '5. Vos droits',
           paragraphs: [
-            'Vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant, ainsi que d’un droit d’opposition à leur traitement. Écrivez à babil.agency@gmail.com et nous répondrons dans un délai raisonnable.',
+            'Vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant, ainsi que d’un droit d’opposition à leur traitement. Écrivez à hello@babil-inc.com et nous répondrons dans un délai raisonnable.',
           ],
         },
         {

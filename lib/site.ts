@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Babil',
   url: 'https://www.babil-inc.com',
-  email: 'babil.agency@gmail.com',
+  email: 'hello@babil-inc.com',
   phone: '+213774276750',
   phoneDisplay: '+213 774 27 67 50',
   whatsapp: 'https://wa.me/213774276750',
